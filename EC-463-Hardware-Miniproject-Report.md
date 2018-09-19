@@ -7,14 +7,6 @@ The approach taken in this project was to make a video of traffic and then use a
 
 Firstly, the Pi-NoIR camera makes a video recording of traffic. Secondly, the Pi processes the video file and the algorithm then detects the moving vehicles and counts them. Finally, the algorithm stores the vehicle count in a file. 
 
-## False Detection and False Negatives 
-• Estimate the system performance with regard to false detection and false negatives.
-
-
-## Improvements 
-• How do you think the system could be improved? (E.g. accuracy, energy)
-
-
 ## Algorithm 
 • explain a bit about your chosen algorithm. Chances are you're using library functions--why did you choose them? (Performance, accuracy, ...)
 
@@ -29,3 +21,10 @@ To count the vehicles, two lines were plotted in the video: an entrance line and
 a user-defined function for your code. 
 
 User-defined functions employed were not employed in the algorithm. This is because the inclusion of user-defined functions would not bring signifciant benefits to the efficiency of the code. For this reason is that only built-in functions were employed. 
+
+## False Detection and False Negatives 
+• Estimate the system performance with regard to false detection and false negatives.
+
+
+## Improvements 
+• How do you think the system could be improved? (E.g. accuracy, energy)
