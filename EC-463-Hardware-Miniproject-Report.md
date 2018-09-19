@@ -16,9 +16,11 @@ The approach taken in this project was to make a video of traffic and then use a
 ## Algorithm 
 • explain a bit about your chosen algorithm. Chances are you're using library functions--why did you choose them? (Performance, accuracy, ...)
 
-The algorithm sets the resolution of the camera to 360x240 at 1 fps. A low resolution and a low frame rate were chosen to reduce the load on the Pi's processor. Then, the algorithm orders the camera to take a 30 second video of the traffic and saves the file. To count the vehicles, two lines were plotted in the video: an entrance line and an exit line. 
-The rationale behind this is 
-by comparing the frame by frame grayscale
+The algorithm sets the resolution of the camera to 360x240 at 1 fps. A low resolution and a low frame rate were chosen to reduce the load on the Pi's processor. Then, the algorithm orders the camera to take a 30 second video of the traffic and saves the file. 
+
+The algorithm converts the video into grayscale for each frame to reduce the processing load. Then, the library function car_cascade.detectMultiScale is used to detect the incoming cars and green rectangles are drawn in their centroid and are displayed in the video. This library function was used because it served the purpose of detecting cars in an efficient way and it saved coding time. 
+ 
+To count the vehicles, two lines were plotted in the video: an entrance line and an exit line. The rationale behind this is that whenever a car object crosses either the entrance or exit line, a vehicle will be counted. It is worth noting that if a particular object crosses the entrance line, it will be only be counted once (crossing the exit line will not produce another count). 
 
 ## User-Defined Function 
 • Whether or not you use a user-defined function, indicate why it was or wasn't a good idea to use
