@@ -24,11 +24,11 @@ User-defined functions employed were not employed in the algorithm. This is beca
 
 ## False Detections and False Negatives 
 • Estimate the system performance with regard to false detection and false negatives.
-
+The system's design is prone to false detections. This is because the algorithm is made using the assumption that vehicles will only be recorded once by the 1 fps recording. Therefore, if vehicles are slow they will be counted multiple times, thus inflating the count. 
 
 ## Improvements 
 • How do you think the system could be improved? (E.g. accuracy, energy)
 
-This system could be improved by using a faster processor. The resolution and frame rate of the video were limited in order to allow the Raspberry Pi to process it. However, this limited processing speed lead to the assumption that vehicles will only be counted once in between 1 second apart frames. This is not necessarily true as slow vehicles can be counted multiple times, thus affecting the reliability of the data collected.
+This system could be improved by using a faster processor. The resolution and frame rate of the video were limited in order to allow the Raspberry Pi to process it. However, this limited processing speed lead to the assumption that vehicles will only be counted once in the 1 fps recording, thus affecting the reliability of the data collected.
 
 In order to make the system more reliable, a system must follow the object since its first detection until it disappears from the video. This will reduce the uncertainty caused by multiple vehicle counting. 
