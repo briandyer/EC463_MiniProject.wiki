@@ -27,4 +27,5 @@ To count the vehicles, two lines were plotted in the video: an entrance line and
 ## User-Defined Function 
 • Whether or not you use a user-defined function, indicate why it was or wasn't a good idea to use
 a user-defined function for your code. 
+
 User-defined functions employed were not employed in the algorithm. This is because the inclusion of user-defined functions would not bring signifciant benefits to the efficiency of the code. For this reason is that only built-in functions were employed. 
