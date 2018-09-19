@@ -15,6 +15,7 @@ The approach taken in this project was to make a video of traffic and then use a
 
 ## Algorithm 
 • explain a bit about your chosen algorithm. Chances are you're using library functions--why did you choose them? (Performance, accuracy, ...)
+
 The algorithm sets the resolution of the camera to 360x240 at 1 fps. A low resolution and a low frame rate were chosen to reduce the load on the Pi's processor. Then, the algorithm orders the camera to take a 30 second video of the traffic and saves the file. To count the vehicles, two lines were plotted in the video: an entrance line and an exit line. 
 The rationale behind this is 
 by comparing the frame by frame grayscale
