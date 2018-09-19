@@ -10,7 +10,7 @@ Firstly, the Pi-NoIR camera makes a video recording of traffic. Secondly, the Pi
 ## Algorithm 
 • explain a bit about your chosen algorithm. Chances are you're using library functions--why did you choose them? (Performance, accuracy, ...)
 
-The algorithm sets the resolution of the camera to 360x240 at 1 fps. A low resolution and a low frame rate were chosen to reduce the load on the Pi's processor. Then, the algorithm orders the camera to take a 20 second video of the traffic and saves the file. 
+The algorithm sets the resolution of the camera to 360x240 at 1 fps. A low resolution and a low frame rate were chosen to reduce the load on the Pi's processor. Then, the algorithm orders the camera to take a 20 seconds video of the traffic and saves the file. 
 
 The algorithm converts the video into grayscale for each frame to reduce the processing load. Then, the library function car_cascade.detectMultiScale is used to detect the incoming cars and green rectangles are drawn in their centroid and are displayed in the video. This library function was used because it served the purpose of detecting cars in an efficient way and it saved coding time. 
  
