@@ -1,6 +1,6 @@
 # EC 463 Hardware Miniproject Report 
 ## Overview 
-The objective of this project is to count automobiles, including trucks and bicycles, over time in the areas surrounding Boston University to obtain information regarding vehicle usage. This information will then be useful to devise public policies to reduce pollution levels. 
+The objective of this project is to count automobiles, including trucks and bicycles, over time in the areas surrounding Boston University to obtain information regarding vehicle usage. This information will then be useful to devise public policies that reduce pollution levels. 
 
 ## Approach 
 The approach taken in this project was to make a video of traffic and then use a Raspberry Pi to process it and make it count the number of vehicles. To do this, a Pi-NoIR camera first makes a video recording of traffic. Secondly, a Raspberry Pi processes the video file and the algorithm then detects the moving vehicles. Finally, the algorithm stores the vehicle count in a file. 
