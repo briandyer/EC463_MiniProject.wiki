@@ -16,13 +16,13 @@ The algorithm converts the video into grayscale for each frame to reduce the pro
  
 To count the vehicles, two lines were plotted in the video: an entrance line and an exit line. The rationale behind this is that whenever a car object crosses either the entrance or exit line, a vehicle will be counted. It is worth noting that if a particular object crosses the entrance line, it will be only be counted once (crossing the exit line will not produce another count). 
 
-## User-Defined Function 
+## User-Defined Functions 
 • Whether or not you use a user-defined function, indicate why it was or wasn't a good idea to use
 a user-defined function for your code. 
 
 User-defined functions employed were not employed in the algorithm. This is because the inclusion of user-defined functions would not bring signifciant benefits to the efficiency of the code. For this reason is that only built-in functions were employed. 
 
-## False Detection and False Negatives 
+## False Detections and False Negatives 
 • Estimate the system performance with regard to false detection and false negatives.
 
 
