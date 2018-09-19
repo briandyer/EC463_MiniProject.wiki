@@ -2,4 +2,18 @@
 ## Overview 
 The objective of this project was to count automobiles, including trucks and bicycles, over time in the areas surrounding Boston University to obtain information regarding vehicle usage. This information will then be useful to devise public policies to reduce pollution levels. 
 
-The approach taken in this project was to make a video recording of traffic and use a Raspberry Pi to process it. The algorithm then detects the moving vehicles and count them. 
+## Approach 
+The approach taken in this project was to first make a video recording of traffic. Secondly,a Raspberry Pi processes the video. The algorithm then detects the moving vehicles and counts them. The system finally shows a number of the amount of vehicles over time. 
+
+## False detection and false negatives 
+• Estimate the system performance with regard to false detection and false negatives.
+
+## Improvements 
+• How do you think the system could be improved? (E.g. accuracy, energy)
+
+## Algorithm 
+• explain a bit about your chosen algorithm. Chances are you're using library functions--why did you choose them? (Performance, accuracy, ...)
+
+## User-Defined function 
+• Whether or not you use a user-defined function, indicate why it was or wasn't a good idea to use
+a user-defined function for your code. 
