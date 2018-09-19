@@ -5,7 +5,7 @@ The objective of this project is to count automobiles, including trucks and bicy
 ## Approach 
 The approach taken in this project was to make a video of traffic and then use a Raspberry Pi to process it and make it count the number of vehicles. To do this, the operating system Raspbian was installed in an SD card and placed in the Pi. Then, an SSH client was installed in our computer. Python was chosen to be the programming language because of the vast online resources and because it is the most intuitive language for this project. 
 
-Pi-NoIR camera first makes a video recording of traffic. Secondly, a Raspberry Pi processes the video file and the algorithm then detects the moving vehicles. Finally, the algorithm stores the vehicle count in a file. 
+Firstly, the Pi-NoIR camera makes a video recording of traffic. Secondly, a Raspberry Pi processes the video file and the algorithm then detects the moving vehicles. Finally, the algorithm stores the vehicle count in a file. 
 
 ## False Detection and False Negatives 
 • Estimate the system performance with regard to false detection and false negatives.
