@@ -14,7 +14,7 @@ The algorithm sets the resolution of the camera to 360x240 at 1 fps. A low resol
 
 The algorithm converts the video into grayscale for each frame to reduce the processing load. Then, the library function car_cascade.detectMultiScale is used to detect the incoming cars and green rectangles are drawn in their centroid and are displayed in the video. This library function was used because it served the purpose of detecting cars in an efficient way and it saved coding time. 
  
-To count the vehicles, two lines were plotted in the video: an entrance line and an exit line. The rationale behind this is that whenever a car object crosses either the entrance or exit line, a vehicle will be counted. It is worth noting that if a particular object crosses the entrance line, it will be only be counted once (crossing the exit line will not produce another count). 
+The algorithm uses 1 frame per second and assumes that vehicles passing by will only be catched once in between frames. Then, for every frame, a count of vehicles will be generated and added.
 
 ## User-Defined Functions 
 • Whether or not you use a user-defined function, indicate why it was or wasn't a good idea to use
@@ -28,3 +28,7 @@ User-defined functions employed were not employed in the algorithm. This is beca
 
 ## Improvements 
 • How do you think the system could be improved? (E.g. accuracy, energy)
+
+This system could be improved by using a faster processor. The resolution and frame rate of the video were limited in order to allow the Raspberry Pi to process it. However, this limited processing speed lead to the assumption that vehicles will only be counted once in between 1 second apart frames. This is not necessarily true as slow vehicles can be counted multiple times, thus affecting the reliability of the data collected.
+
+In order to make the system more reliable, a system must follow the object since its first detection until it disappears from the video. This will reduce the uncertainty caused by multiple vehicle counting. 
