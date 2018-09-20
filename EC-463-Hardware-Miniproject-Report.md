@@ -21,7 +21,7 @@ For the convenience, if the user uses an HDMI monitor with the Pi, he or she can
 • Whether or not you use a user-defined function, indicate why it was or wasn't a good idea to use
 a user-defined function for your code. 
 
-User-defined function were not employed in the algorithm. This is because the inclusion of user-defined functions would not bring signifciant benefits to the efficiency of the code, which is rather short and straightforward. For this reason is that only advanced built-in functions were employed. 
+User-defined functions were not employed in the algorithm. This is because the inclusion of user-defined functions would not bring signifciant benefits to the efficiency of the code, which is rather short and straightforward. For this reason is that only advanced built-in functions were employed. 
 
 ## Evaluation of the results
 In order to demonstrate the capabilities of the algorithm we needed a recording with many cars on it. In order to do that, we decided to process a ready video file instead of recording our own. However, since most of the video files run at 30 frames per second, our code could not have processed them directly. So we had to create a separate testing_script.py, which was processing the video on Raspberry pi in such a way that only every 30th frame was counted, so we would look on the video file almost at one frame per second. The results of this testing over a 32 second video file are presented below. It can be seen that there are much more false negatives than false positives: the situation when the algorithms does not detect a present car is much more frequent than detecting something else as a car (false positive).
