@@ -6,8 +6,6 @@ The objective of this project is to count automobiles, including trucks and bicy
 The approach taken in this project was to make a video of traffic and then use a Raspberry Pi to process it and make it count the number of vehicles. To do this, the operating system Raspbian was installed in an SD card and placed in the Pi. Then, an SSH client was installed in our computer. Python was chosen to be the programming language because of the vast online resources and because it is the most intuitive language for this project - this fact makes a great impact on the development speed, which was one of the most important engineering considerations for this project. 
 
 ## Algorithm 
-• explain a bit about your chosen algorithm. Chances are you're using library functions--why did you choose them? (Performance, accuracy, ...)
-
 The algorithm sets the resolution of the camera to 360x240 at 1 fps. A low resolution and a low frame rate were chosen to reduce the load on the Pi's processor. Then, the algorithm orders the camera to take a 20 seconds video of the traffic and saves the file. 
 
 The Python script employed in this project runs at the booting of the operating system - this is achieved by scheduling the corresponding task in the crontab file. After the Python script is launched, the Pi-NoIR camera makes a 20-second video recording of traffic at 1 frame per second and stores it in a compressed .h264 file. It is assumed that every second the traffic completely changes, so that every second the cars are all new. Secondly, the Pi processes the video file with the OpenCV video processing library - in order to detect the cars, a specially trained XML classifier is used, which helps the algorithms to "understand" what is a car and what is not. Finally, the algorithm counts the vehicles and stores their number with the time in a .txt file. Then the data from this file can be, for example, further processed with Google Docs or Excel to generate nice plots - this approach has been taken at the end of the project for the comparison of manual car count and the automatic one.
@@ -18,9 +16,6 @@ For the convenience, if the user uses an HDMI monitor with the Pi, he or she can
 ![](https://pp.userapi.com/c847124/v847124606/f61ec/-YWpArmthzU.jpg)
 
 ## User-Defined Functions 
-• Whether or not you use a user-defined function, indicate why it was or wasn't a good idea to use
-a user-defined function for your code. 
-
 User-defined functions were not employed in the algorithm. This is because the inclusion of user-defined functions would not bring signifciant benefits to the efficiency of the code, which is rather short and straightforward. For this reason is that only advanced built-in functions were employed. 
 
 ## Evaluation of the results
@@ -28,11 +23,7 @@ In order to demonstrate the capabilities of the algorithm we needed a recording 
 ![](https://pp.userapi.com/c851336/v851336208/8cfe/BN29mOUxwJE.jpg)
 
 ## False Detections and False Negatives 
-• Estimate the system performance with regard to false detection and false negatives.
-
 The system's design is prone to false detections. This is because the algorithm is made using the assumption that vehicles will only be recorded once by the 1 fps recording. Therefore, if vehicles are slow they will be counted multiple times, thus inflating the count. And, of course, there are the flaws in the car detection algorithms themselves - after all, machine learning employed in the creation of the XML classifier is not perfect. Sometimes the system also throws false positives, detecting parts of the road as cars. 
 
 ## Possible Improvements 
-• How do you think the system could be improved? (E.g. accuracy, energy)
-
 Of course, this system could be improved by using a faster processor. The resolution and frame rate of the video were limited in order to allow the Raspberry Pi to process it. However, this limited processing speed lead to the assumption that vehicles will only be counted once in the 1 fps recording, thus affecting the reliability of the data collected.So with a better processor it would be possible to add tracking of the cars in order to prevent the same car from being counted twice. This will reduce the uncertainty caused by multiple vehicle counting. 
