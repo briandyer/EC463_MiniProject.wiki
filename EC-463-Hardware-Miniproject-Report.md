@@ -24,7 +24,7 @@ User-defined function were not employed in the algorithm. This is because the in
 
 ## Evaluation of the results
 In order to demonstrate the capabilities of the algorithm we needed a recording with many cars on it. In order to do that, we decided to process a ready video file instead of recording our own. However, since most of the video files run at 30 frames per second, our code could not have processed them directly. So we had to create a separate testing_script.py, which was processing the video on Raspberry pi in such a way that only every 30th frame was counted, so we would look on the video file almost at one frame per second. The results of this testing over a 32 second video file are presented below. It can be seen that there are much more false negatives than false positives: the situation when the algorithms does not detect a present car is much more frequent than detecting something else as a car (false positive).
-![](https://drive.google.com/file/d/1NBve4kcEzoLimxQ-P2Kak0mr91hHuLYQ/view?usp=sharing)
+![](https://pp.userapi.com/c851336/v851336208/8cfe/BN29mOUxwJE.jpg)
 
 ## False Detections and False Negatives 
 • Estimate the system performance with regard to false detection and false negatives.
