@@ -30,7 +30,7 @@ In order to demonstrate the capabilities of the algorithm we needed a recording 
 ## False Detections and False Negatives 
 • Estimate the system performance with regard to false detection and false negatives.
 
-The system's design is prone to false detections. This is because the algorithm is made using the assumption that vehicles will only be recorded once by the 1 fps recording. Therefore, if vehicles are slow they will be counted multiple times, thus inflating the count. And, of course, there are the flaws in the car detection algorithms itself - after all, machine learning employed in the creation of the XML classifier is not perfect. Sometimes the system also throws false positives, detecting parts of the road as cars. 
+The system's design is prone to false detections. This is because the algorithm is made using the assumption that vehicles will only be recorded once by the 1 fps recording. Therefore, if vehicles are slow they will be counted multiple times, thus inflating the count. And, of course, there are the flaws in the car detection algorithms themselves - after all, machine learning employed in the creation of the XML classifier is not perfect. Sometimes the system also throws false positives, detecting parts of the road as cars. 
 
 ## Possible Improvements 
 • How do you think the system could be improved? (E.g. accuracy, energy)
