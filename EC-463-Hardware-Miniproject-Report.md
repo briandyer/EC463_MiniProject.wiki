@@ -12,9 +12,7 @@ The Python script employed in this project runs at the booting of the operating 
 
 The algorithm converts the video into grayscale for each frame to reduce the processing load. Then, the library function car_cascade.detectMultiScale is used to detect the incoming cars and green rectangles are drawn in their centroid and are displayed in the video. This library function was used because it served the purpose of detecting cars in an efficient way and it saved coding time. 
 
-(If the video is of HD quality, the Raspberry Pi CPU takes more than 6 seconds to process one frame)
-
-For the convenience, if the user uses an HDMI monitor with the Pi, they can observe the car detection in the live mode on screen:
+For the convenience, if the user uses an HDMI monitor with the Pi, he or she can observe the car detection in the live mode on screen:
 ![](https://pp.userapi.com/c847124/v847124606/f61ec/-YWpArmthzU.jpg)
 
 ## User-Defined Functions 
