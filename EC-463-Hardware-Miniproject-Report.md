@@ -2,14 +2,17 @@
 The objective of this project is to count automobiles, including trucks and bicycles, over time in the areas surrounding Boston University to obtain information regarding vehicle usage. This information will then be useful to devise public policies that reduce the pollution levels and to impose proper traffic regulations.
 
 ## Approach 
-The approach taken in this project was to make a video of traffic and then use a Raspberry Pi to process it and make it count the number of vehicles. To do this, the operating system Raspbian was installed in an SD card and placed in the Pi. Then, an SSH client was installed on our computer. Python was chosen to be the programming language because of the vast online resources and because it is the most intuitive language for this project - this fact makes a great impact on the development speed, which was one of the most important engineering considerations for this project. 
+The approach taken in this project was to make a video of traffic and then use a Raspberry Pi to process it and make it count the number of vehicles. To do this, the Raspbian Jessie operating system was installed in an SD card via Etcher and placed on the Pi. Then, the config and cmdline files on the operating system image were modified, and an empty ssh bash file was created - these changes enabled the SSH connection to the Raspberry Pi, as well as transferring of the files from a computer through SCP. Then the serial number of the Raspberry Pi was obtained (see .serial_number file).
+Python was chosen to be the programming language because of the vast online resources and because it is the most intuitive language for this project - this fact makes a great impact on the development speed, which was one of the most important engineering considerations for this project. 
 
 ## Algorithm 
-The algorithm sets the resolution of the camera to 360x240 at 1 fps. A low resolution and a low frame rate were chosen to reduce the load on the Pi's processor. Then, the algorithm orders the camera to take a 20 seconds video of the traffic and saves the file. 
+The algorithm sets the resolution of the camera to 360x240 at 1 fps. A low resolution and a low frame rate were chosen to reduce the load on the Pi's processor (If the video is of HD quality, the Raspberry Pi CPU takes more than 6 seconds to process one frame).
 
 The Python script employed in this project runs at the booting of the operating system - this is achieved by scheduling the corresponding task in the crontab file. After the Python script is launched, the Pi-NoIR camera makes a 20-second video recording of traffic at 1 frame per second and stores it in a compressed .h264 file. It is assumed that every second the traffic completely changes so that every second the cars are all new. Secondly, the Pi processes the video file with the OpenCV video processing library - in order to detect the cars, a specially trained XML classifier is used, which helps the algorithms to "understand" what is a car and what is not. Finally, the algorithm counts the vehicles and stores their number with the time in a .txt file. Then the data from this file can be, for example, further processed with Google Docs or Excel to generate nice plots - this approach has been taken at the end of the project for the comparison of manual car count and the automatic one.
 
 The algorithm converts the video into grayscale for each frame to reduce the processing load. Then, the library function car_cascade.detectMultiScale is used to detect the incoming cars and green rectangles are drawn in their centroid and are displayed in the video. This library function was used because it served the purpose of detecting cars in an efficient way and it saved coding time. 
+
+(If the video is of HD quality, the Raspberry Pi CPU takes more than 6 seconds to process one frame)
 
 For the convenience, if the user uses an HDMI monitor with the Pi, they can observe the car detection in the live mode on screen:
 ![](https://pp.userapi.com/c847124/v847124606/f61ec/-YWpArmthzU.jpg)
@@ -33,3 +36,9 @@ Of course, this system could be improved by using a faster processor or be deleg
 [2] A project with counting moving objects with OpenCV on Raspberry Pi: https://www.hackster.io/phfbertoleti/counting-objects-in-movement-using-raspberry-pi-opencv-015ba5
 
 [3] A Raspberry Pi camera wiki page with guidelines on how to record video: https://picamera.readthedocs.io/en/release-1.10/recipes1.html
+
+[4] Guidelines on enabling SSH on Raspbian: https://desertbot.io/blog/headless-pi-zero-ssh-access-over-usb-windows
+
+[5] EC463 HArdware Miniproject Wiki: https://github.com/BostonUniversitySeniorDesign/hardware-project-2018/wiki
+
+[6] Guideline on scheduling tasks with Crontab on Raspberry Pi: https://www.raspberrypi.org/documentation/linux/usage/cron.md
